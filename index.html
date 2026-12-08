@@ -80,6 +80,24 @@ h2{font-family:var(--f-caps);font-weight:400;font-size:28px;line-height:1.25;col
 }
 .lang[data-active="ur"] .pill{transform:translateX(100%)}
 
+/* ───────────── Music button ───────────── */
+.music{
+  position:fixed;z-index:60;top:10px;
+  left:calc(50% - min(50vw,calc(var(--col) / 2)) + 14px);
+  width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--gold-light);
+  background:rgba(42,14,30,.88);border:1px solid rgba(201,162,83,.55);
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  opacity:0;visibility:hidden;transition:opacity .6s ease,visibility .6s;
+  -webkit-tap-highlight-color:transparent;
+}
+body.opened .music{opacity:1;visibility:visible}
+.music[hidden]{display:none}
+.music:focus-visible{outline:2px solid var(--gold-light);outline-offset:3px}
+.music svg{width:22px;height:22px}
+.music .slash{display:none}
+.music[aria-pressed="false"] .slash{display:block}
+.music[aria-pressed="false"] .note{opacity:.55}
+
 /* ───────────── Gate (pink cover with garlands) ───────────── */
 #gate{
   position:fixed;z-index:50;top:0;left:50%;transform:translateX(-50%);
@@ -340,6 +358,13 @@ footer{padding:0 0 34px;text-align:center;font-family:var(--f-caps);font-size:10
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="f-rose"><g fill="#c96f92" stroke="#8f456a" stroke-opacity=".4" stroke-width=".6"><path vector-effect="non-scaling-stroke" d="M0 0C-.34 -.1 -.78 -.62 -.4 -.94C-.26 -1.05 -.08 -1.02 0 -.9C.08 -1.02 .26 -1.05 .4 -.94C.78 -.62 .34 -.1 0 0Z" transform="rotate(0)"/><path vector-effect="non-scaling-stroke" d="M0 0C-.34 -.1 -.78 -.62 -.4 -.94C-.26 -1.05 -.08 -1.02 0 -.9C.08 -1.02 .26 -1.05 .4 -.94C.78 -.62 .34 -.1 0 0Z" transform="rotate(72)"/><path vector-effect="non-scaling-stroke" d="M0 0C-.34 -.1 -.78 -.62 -.4 -.94C-.26 -1.05 -.08 -1.02 0 -.9C.08 -1.02 .26 -1.05 .4 -.94C.78 -.62 .34 -.1 0 0Z" transform="rotate(144)"/><path vector-effect="non-scaling-stroke" d="M0 0C-.34 -.1 -.78 -.62 -.4 -.94C-.26 -1.05 -.08 -1.02 0 -.9C.08 -1.02 .26 -1.05 .4 -.94C.78 -.62 .34 -.1 0 0Z" transform="rotate(216)"/><path vector-effect="non-scaling-stroke" d="M0 0C-.34 -.1 -.78 -.62 -.4 -.94C-.26 -1.05 -.08 -1.02 0 -.9C.08 -1.02 .26 -1.05 .4 -.94C.78 -.62 .34 -.1 0 0Z" transform="rotate(288)"/></g><g fill="#e3a0b8"><path d="M0 0C-.34 -.1 -.78 -.62 -.4 -.94C-.26 -1.05 -.08 -1.02 0 -.9C.08 -1.02 .26 -1.05 .4 -.94C.78 -.62 .34 -.1 0 0Z" transform="rotate(0) scale(.46 .6)"/><path d="M0 0C-.34 -.1 -.78 -.62 -.4 -.94C-.26 -1.05 -.08 -1.02 0 -.9C.08 -1.02 .26 -1.05 .4 -.94C.78 -.62 .34 -.1 0 0Z" transform="rotate(72) scale(.46 .6)"/><path d="M0 0C-.34 -.1 -.78 -.62 -.4 -.94C-.26 -1.05 -.08 -1.02 0 -.9C.08 -1.02 .26 -1.05 .4 -.94C.78 -.62 .34 -.1 0 0Z" transform="rotate(144) scale(.46 .6)"/><path d="M0 0C-.34 -.1 -.78 -.62 -.4 -.94C-.26 -1.05 -.08 -1.02 0 -.9C.08 -1.02 .26 -1.05 .4 -.94C.78 -.62 .34 -.1 0 0Z" transform="rotate(216) scale(.46 .6)"/><path d="M0 0C-.34 -.1 -.78 -.62 -.4 -.94C-.26 -1.05 -.08 -1.02 0 -.9C.08 -1.02 .26 -1.05 .4 -.94C.78 -.62 .34 -.1 0 0Z" transform="rotate(288) scale(.46 .6)"/></g><g fill="#fff3d6"><circle r=".04" cx="0" cy="-.3" transform="rotate(18)"/><circle r=".04" cx="0" cy="-.3" transform="rotate(54)"/><circle r=".04" cx="0" cy="-.3" transform="rotate(90)"/><circle r=".04" cx="0" cy="-.3" transform="rotate(126)"/><circle r=".04" cx="0" cy="-.3" transform="rotate(162)"/><circle r=".04" cx="0" cy="-.3" transform="rotate(198)"/><circle r=".04" cx="0" cy="-.3" transform="rotate(234)"/><circle r=".04" cx="0" cy="-.3" transform="rotate(270)"/><circle r=".04" cx="0" cy="-.3" transform="rotate(306)"/><circle r=".04" cx="0" cy="-.3" transform="rotate(342)"/></g><circle r=".13" fill="#8f3f63"/></g><g id="f-rose2"><g fill="#dc8fab" stroke="#b06a8a" stroke-opacity=".4" stroke-width=".6"><path vector-effect="non-scaling-stroke" d="M0 0C-.34 -.1 -.78 -.62 -.4 -.94C-.26 -1.05 -.08 -1.02 0 -.9C.08 -1.02 .26 -1.05 .4 -.94C.78 -.62 .34 -.1 0 0Z" transform="rotate(0)"/><path vector-effect="non-scaling-stroke" d="M0 0C-.34 -.1 -.78 -.62 -.4 -.94C-.26 -1.05 -.08 -1.02 0 -.9C.08 -1.02 .26 -1.05 .4 -.94C.78 -.62 .34 -.1 0 0Z" transform="rotate(72)"/><path vector-effect="non-scaling-stroke" d="M0 0C-.34 -.1 -.78 -.62 -.4 -.94C-.26 -1.05 -.08 -1.02 0 -.9C.08 -1.02 .26 -1.05 .4 -.94C.78 -.62 .34 -.1 0 0Z" transform="rotate(144)"/><path vector-effect="non-scaling-stroke" d="M0 0C-.34 -.1 -.78 -.62 -.4 -.94C-.26 -1.05 -.08 -1.02 0 -.9C.08 -1.02 .26 -1.05 .4 -.94C.78 -.62 .34 -.1 0 0Z" transform="rotate(216)"/><path vector-effect="non-scaling-stroke" d="M0 0C-.34 -.1 -.78 -.62 -.4 -.94C-.26 -1.05 -.08 -1.02 0 -.9C.08 -1.02 .26 -1.05 .4 -.94C.78 -.62 .34 -.1 0 0Z" transform="rotate(288)"/></g><g fill="#f0bccb"><path d="M0 0C-.34 -.1 -.78 -.62 -.4 -.94C-.26 -1.05 -.08 -1.02 0 -.9C.08 -1.02 .26 -1.05 .4 -.94C.78 -.62 .34 -.1 0 0Z" transform="rotate(0) scale(.46 .6)"/><path d="M0 0C-.34 -.1 -.78 -.62 -.4 -.94C-.26 -1.05 -.08 -1.02 0 -.9C.08 -1.02 .26 -1.05 .4 -.94C.78 -.62 .34 -.1 0 0Z" transform="rotate(72) scale(.46 .6)"/><path d="M0 0C-.34 -.1 -.78 -.62 -.4 -.94C-.26 -1.05 -.08 -1.02 0 -.9C.08 -1.02 .26 -1.05 .4 -.94C.78 -.62 .34 -.1 0 0Z" transform="rotate(144) scale(.46 .6)"/><path d="M0 0C-.34 -.1 -.78 -.62 -.4 -.94C-.26 -1.05 -.08 -1.02 0 -.9C.08 -1.02 .26 -1.05 .4 -.94C.78 -.62 .34 -.1 0 0Z" transform="rotate(216) scale(.46 .6)"/><path d="M0 0C-.34 -.1 -.78 -.62 -.4 -.94C-.26 -1.05 -.08 -1.02 0 -.9C.08 -1.02 .26 -1.05 .4 -.94C.78 -.62 .34 -.1 0 0Z" transform="rotate(288) scale(.46 .6)"/></g><g fill="#fff3d6"><circle r=".04" cx="0" cy="-.3" transform="rotate(18)"/><circle r=".04" cx="0" cy="-.3" transform="rotate(54)"/><circle r=".04" cx="0" cy="-.3" transform="rotate(90)"/><circle r=".04" cx="0" cy="-.3" transform="rotate(126)"/><circle r=".04" cx="0" cy="-.3" transform="rotate(162)"/><circle r=".04" cx="0" cy="-.3" transform="rotate(198)"/><circle r=".04" cx="0" cy="-.3" transform="rotate(234)"/><circle r=".04" cx="0" cy="-.3" transform="rotate(270)"/><circle r=".04" cx="0" cy="-.3" transform="rotate(306)"/><circle r=".04" cx="0" cy="-.3" transform="rotate(342)"/></g><circle r=".13" fill="#a4517a"/></g><g id="f-jas" stroke="#d8b9c4" stroke-opacity=".35" stroke-width=".6"><g fill="#fffdf8"><path vector-effect="non-scaling-stroke" d="M0 0C-0.384 -0.250 -0.372 -1.000 0 -1.000C0.372 -1.000 0.384 -0.250 0 0Z" transform="rotate(0.0)"/><path vector-effect="non-scaling-stroke" d="M0 0C-0.384 -0.250 -0.372 -1.000 0 -1.000C0.372 -1.000 0.384 -0.250 0 0Z" transform="rotate(72.0)"/><path vector-effect="non-scaling-stroke" d="M0 0C-0.384 -0.250 -0.372 -1.000 0 -1.000C0.372 -1.000 0.384 -0.250 0 0Z" transform="rotate(144.0)"/><path vector-effect="non-scaling-stroke" d="M0 0C-0.384 -0.250 -0.372 -1.000 0 -1.000C0.372 -1.000 0.384 -0.250 0 0Z" transform="rotate(216.0)"/><path vector-effect="non-scaling-stroke" d="M0 0C-0.384 -0.250 -0.372 -1.000 0 -1.000C0.372 -1.000 0.384 -0.250 0 0Z" transform="rotate(288.0)"/></g><circle r="0.2" fill="#e6b3c4" stroke="none"/></g><g id="f-leaf"><path d="M0 0C.3 -.26 .75 -.2 1 0C.75 .2 .3 .26 0 0Z" fill="#a9b99c"/><path d="M.06 0H.9" stroke="#7f9374" stroke-width=".7" vector-effect="non-scaling-stroke" fill="none"/></g><g id="f-leaf2"><path d="M0 0C.3 -.26 .75 -.2 1 0C.75 .2 .3 .26 0 0Z" fill="#c3cfb6"/><path d="M.06 0H.9" stroke="#9aab8d" stroke-width=".7" vector-effect="non-scaling-stroke" fill="none"/></g></defs></svg>
 
 <!-- Gate -->
+<button class="music" id="music" type="button" aria-pressed="false" aria-label="Nasheed">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <g class="note"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></g>
+    <path class="slash" d="M4 4l16 16"/>
+  </svg>
+</button>
+
 <div id="gate">
   <div class="panel l"></div>
   <div class="panel r"></div>
@@ -518,7 +543,7 @@ const TEXT = {
     closeEyebrow: 'We look forward to celebrating with you',
     closeNames: 'Ahmed <small>&amp;</small> Amina',
     footer: 'With love from both families',
-    title: 'Ahmed & Amina — Wedding Invitation', openLabel: 'Open the invitation'
+    title: 'Ahmed & Amina — Wedding Invitation', openLabel: 'Open the invitation', musicLabel: 'Nasheed'
   },
   ur: {
     mono: 'ا <small>و</small> آ', tap: 'چھو کر کھولیں',
@@ -545,7 +570,7 @@ const TEXT = {
     closeEyebrow: 'ہم آپ کی آمد کے منتظر رہیں گے',
     closeNames: 'احمد <small>و</small> آمنہ',
     footer: 'دونوں خاندانوں کی جانب سے، محبت کے ساتھ',
-    title: 'احمد و آمنہ — دعوت نامہ', openLabel: 'دعوت نامہ کھولیں'
+    title: 'احمد و آمنہ — دعوت نامہ', openLabel: 'دعوت نامہ کھولیں', musicLabel: 'نشید'
   }
 };
 /* ════════════════════════════════════════════════════════════ */
@@ -566,6 +591,7 @@ function applyLang(next) {
   gate.classList.toggle('ur', lang === 'ur');
   document.title = t.title;
   const openBtn = $('#open'); if (openBtn) openBtn.setAttribute('aria-label', t.openLabel);
+  $('#music').setAttribute('aria-label', t.musicLabel);
   $('.lang').dataset.active = lang;
   $$('.lang button').forEach(b => { const on = b.dataset.lang === lang; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
   if (!scratch.started) drawFoil();
@@ -576,10 +602,25 @@ $$('.lang button').forEach(b => b.addEventListener('click', () => {
   setTimeout(() => { applyLang(b.dataset.lang); invite.classList.remove('swapping'); }, reduced ? 0 : 250);
 }));
 
+/* ── Nasheed: plays the MP3 kept next to this page from the tap that opens the invitation ── */
+const music = { btn: $('#music'), audio: new Audio(), away: false };
+music.audio.preload = 'auto'; music.audio.loop = true; music.audio.volume = .7;
+const syncMusic = () => music.btn.setAttribute('aria-pressed', !music.audio.paused);
+music.audio.addEventListener('play', syncMusic); music.audio.addEventListener('pause', syncMusic);
+music.audio.addEventListener('error', () => { music.btn.hidden = true; });   // no file: no button
+music.audio.src = 'nasheed.mp3';
+function playMusic() { music.audio.play().catch(syncMusic); }
+music.btn.addEventListener('click', () => music.audio.paused ? playMusic() : music.audio.pause());
+document.addEventListener('visibilitychange', () => {   // quiet when the guest leaves the page
+  if (document.hidden) { music.away = !music.audio.paused; music.audio.pause(); }
+  else if (music.away) { music.away = false; playMusic(); }
+});
+
 /* ── Gate ── */
 function openGate() {
   if (gate.classList.contains('opening')) return;
   gate.classList.add('opening');
+  playMusic();
   setTimeout(() => burst(innerWidth / 2, innerHeight * .45), 700);
   const t = reduced ? 0 : 1;
   setTimeout(() => { document.body.classList.add('opened'); startDust(); }, 1300 * t);
